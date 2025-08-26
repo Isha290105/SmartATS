@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Applicants for Job: {{ job.Title }}</h2>
+
+    {% if applicants %}
+        <table class="table table-bordered table-striped text-center">
+            <thead class="table">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Skills</th>
+                    <th>ATS Score</th>
+                    <th>Interview</th>
+                    <th>Status / Update</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applicants %}
+                <tr>
+                    <td>{{ app.Name }}</td>
+                    <td>{{ app.Email }}</td>
+                    <td>{{ app.Skills or 'N/A' }}</td>
+                    <td>
+                        {% if app.SimilarityScore is not none %}
+                            {{ app.SimilarityScore }} %
+                        {% else %}
+                            Not Calculated
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if app.InterviewDate %}
+                            {{ app.InterviewDate }} ({{ app.Mode }}) - {{ app.Result or 'Pending' }}
+                        {% else %}
+                            <a href="{{ url_for('schedule_interview', application_id=app.ApplicationID, job_id=job.JobID) }}" class="btn btn-sm btn-warning">Schedule</a>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form method="POST" action="{{ url_for('update_application_status', application_id=app.ApplicationID, job_id=job.JobID) }}">
+                            <select name="status" class="form-select form-select-sm mb-1">
+                                <option value="pending" {% if app.Status=='pending' %}selected{% endif %}>Pending</option>
+                                <option value="shortlisted" {% if app.Status=='shortlisted' %}selected{% endif %}>Shortlisted</option>
+                                <option value="rejected" {% if app.Status=='rejected' %}selected{% endif %}>Rejected</option>
+                                <option value="hired" {% if app.Status=='hired' %}selected{% endif %}>Hired</option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-primary w-100">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{{ url_for('calculate_scores', job_id=job.JobID) }}" class="btn btn-success mt-2">Calculate ATS Scores</a>
+    {% else %}
+        <p class="text-center">No applicants yet.</p>
+    {% endif %}
+
+    <a href="{{ url_for('recruiter_jobs') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>
+{% endblock %}

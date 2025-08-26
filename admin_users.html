@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">All Users</h2>
+
+    {% if users %}
+    <table class="table table-bordered table-hover">
+        <thead class="table">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for user in users %}
+            <tr>
+                <td>{{ user.Name }}</td>
+                <td>{{ user.Email }}</td>
+                <td>{{ user.Role }}</td>
+                <td>{{ user.Status }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('update_user_status', user_id=user.UserID) }}">
+                        <select name="status" class="form-select form-select-sm">
+                            <option value="active" {% if user.Status=='active' %}selected{% endif %}>Active</option>
+                            <option value="suspended" {% if user.Status=='suspended' %}selected{% endif %}>Suspended</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-sm mt-1">Update</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No users found.</p>
+    {% endif %}
+
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>
+{% endblock %}

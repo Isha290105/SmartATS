@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4" >Admin Dashboard</h2>
+    <p id="admin">Welcome, <strong>Admin</strong> 🎉</p>
+    <div class="list-group">
+        <a href="{{ url_for('admin_reports') }}" class="list-group-item list-group-item-action">📊 View Reports</a>
+        <a href="{{ url_for('admin_users') }}" class="list-group-item list-group-item-action">👥 Manage Users</a>
+        <a href="{{ url_for('admin_jobs') }}" class="list-group-item list-group-item-action">📋 All Jobs</a>
+        <a href="{{ url_for('add_payment') }}" class="list-group-item list-group-item-action">💳 View Payments</a>
+    </div>
+
+    <div class="mt-4">
+        <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+    </div>
+</div>
+{% endblock %}

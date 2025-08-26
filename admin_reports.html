@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="m-3 ">Admin Reports 📊</h2>
+    <hr>
+    <h2>Job Postings Summary</h2>
+    {% if jobs %}
+        <table class="table table-bordered table-hover">
+            <thead class="table">
+                <tr>
+                    <th>Job ID</th>
+                    <th>Title</th>
+                    <th>Total Applicants</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for job in jobs %}
+                <tr>
+                    <td>{{ job.JobID }}</td>
+                    <td>{{ job.Title }}</td>
+                    <td>{{ job.total_applicants }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No jobs found.</p>
+    {% endif %}
+
+    <br>
+    <hr>
+    <h2>Applicants Overview</h2>
+    {% if applicants %}
+        <ul>
+            {% for applicant in applicants %}
+                <li class="applicants">{{ applicant.Name }} ({{ applicant.Email }})</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No applicants yet.</p>
+    {% endif %}
+
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>
+{% endblock %}

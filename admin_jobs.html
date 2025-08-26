@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">All Jobs</h2>
+    
+    {% if jobs %}
+    <table class="table table-bordered table-hover">
+        <thead class="table">
+            <tr>
+                <th>Title</th>
+                <th>Recruiter</th>
+                <th>Description</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for job in jobs %}
+            <tr>
+                <td>{{ job.Title }}</td>
+                <td>{{ job.RecruiterName }}</td>
+                <td>{{ job.Description }}</td>
+                <td>
+                    {% if job.Status == 'Open' %}
+                        <span class="badge bg-success">{{ job.Status }}</span>
+                    {% else %}
+                        <span class="badge bg-secondary">{{ job.Status }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No jobs found.</p>
+    {% endif %}
+
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>
+{% endblock %}

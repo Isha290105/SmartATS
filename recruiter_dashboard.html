@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Welcome, {{ recruiter.Name }}</h1>
+
+    <div class="card mb-4">
+        <!-- Profile Section -->
+        <div class="card-body">
+            <h3 class="card-title">Company Info</h3>
+            <form method="POST" action="{{ url_for('recruiter_dashboard') }}">
+                <div class="mb-2">
+                    <label class="form-label">Company:</label>
+                    <input type="text" class="form-control" name="company" value="{{ recruiter.CompanyName }}">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Designation:</label>
+                    <input type="text" class="form-control" name="designation" value="{{ recruiter.Designation }}">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label" >Industry:</label>
+                    <input type="text" class="form-control" name="industry" value="{{ recruiter.Industry }}">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Location:</label>
+                    <input type="text" class="form-control" name="location" value="{{ recruiter.Location }}">
+                </div>
+                <button type="submit" class="btn btn-primary">Update Profile</button>
+            </form>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">Available Jobs</h2>
+
+  {% if jobs %}
+      <table class="table table-striped table-bordered">
+          <thead class="table">
+              <tr>
+                  <th>Title</th>
+                  <th>Description</th>
+                  <th>Requirements</th>
+                  <th>Location</th>
+                  <th>Salary</th>
+                  <th>Action</th>
+              </tr>
+          </thead>
+          <tbody>
+              {% for job in jobs %}
+              <tr>
+                  <td>{{ job.Title }}</td>
+                  <td>{{ job.Description }}</td>
+                  <td style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                      {{ job.Requirements }}
+                  </td>
+                  <td>{{ job.Location }}</td>
+                  <td>{{ job.SalaryRange }}</td>
+                  <td>
+                      <a href="{{ url_for('apply_job', job_id=job.JobID) }}" class="btn btn-primary btn-sm">Apply</a>
+                  </td>
+              </tr>
+              {% endfor %}
+          </tbody>
+      </table>
+  {% else %}
+      <div class="alert alert-info">No open jobs available.</div>
+  {% endif %}
+
+  <a href="{{ url_for('candidate_dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>
+{% endblock %}

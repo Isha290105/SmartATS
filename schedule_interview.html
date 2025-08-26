@@ -1,0 +1,42 @@
+<!-- templates/schedule_interview.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5" style="max-width: 600px;">
+    <h2 class="mb-4">Schedule Interview for {{ applicant.Name }}</h2>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label for="interview_date" class="form-label">Interview Date & Time:</label>
+            <input type="datetime-local" class="form-control" id="interview_date" name="interview_date" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="mode" class="form-label">Mode:</label>
+            <select class="form-select" id="mode" name="mode">
+                <option value="online">Online</option>
+                <option value="onsite">Onsite</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="feedback" class="form-label">Feedback:</label>
+            <textarea class="form-control" id="feedback" name="feedback" rows="4"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="result" class="form-label">Result:</label>
+            <select class="form-select" id="result" name="result">
+                <option value="">--Select--</option>
+                <option value="selected">Selected</option>
+                <option value="rejected">Rejected</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Save Interview</button>
+    </form>
+
+    <div class="mt-3">
+        <a href="{{ url_for('view_applicants', job_id=job.JobID) }}" class="btn btn-secondary">Back to Applicants</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Edit Job</h2>
+
+<form method="POST" action="{{ url_for('edit_job', job_id=job.JobID) }}">
+    <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input type="text" class="form-control" name="title" value="{{ job.Title }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" name="description">{{ job.Description }}</textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Requirements</label>
+        <textarea class="form-control" name="requirements">{{ job.Requirements }}</textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Location</label>
+        <input type="text" class="form-control" name="location" value="{{ job.Location }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Salary Range</label>
+        <input type="text" class="form-control" name="salary" value="{{ job.SalaryRange }}">
+    </div>
+    <button type="submit" class="btn btn-primary">Update Job</button>
+</form>
+{% endblock %}

@@ -1,0 +1,221 @@
+body {
+    background-color: #b2bdc9 !important;
+}
+
+.navbar {
+    background-color: #0d0d30 !important;
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-weight: bold;
+    font-size: 1.6rem;
+}
+
+/* Navbar Links */
+.navbar-nav .nav-link {
+    color: #f0f0f0 !important;
+    margin-right: 15px;
+    font-size: 20px;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #66b2ff !important;
+}
+
+.btn {
+    background-color: #0d0d30;
+    padding: 20px 40px;
+    font-weight: 500;
+    border: none;
+    border-radius: 8px; 
+    color: white;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3); 
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #9aa0a7;
+    color: #0d0d30;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.4); 
+}
+
+
+h1{
+    font-size: 60px;
+}
+
+.lead{
+    font-size: 25px;
+    font-weight: 500;
+}
+
+
+.register{
+    max-width: 700px;
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+}
+
+/* Heading */
+h2 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    color: #0d0d30;
+    text-align: center;
+}
+
+/* Admin welcome box */
+#admin {
+    font-size: 25px;
+    max-width: 900px;
+    margin: 0 auto 25px auto;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    font-weight: 500;
+    color: #333;
+}
+
+/* List group modern look */
+.list-group-item {
+    border: none;
+    margin-bottom: 12px;
+    padding: 14px 20px;
+    font-size: 18px;
+    font-weight: 500;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.list-group-item:hover {
+    background-color: #0d0d30;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+/* Logout button */
+.btn-danger {
+    padding: 10px 25px;
+    font-size: 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    background-color: #b02a37;
+    transform: scale(1.05);
+}
+
+hr {
+    height: 6px;             
+    background-color: #0d0d30; 
+    border-radius: 2px;       
+    margin: 30px 0;           
+}
+
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.table thead th {
+    background-color: #0d0d30; /* dark stylish header */
+    color: white;
+    text-align: center;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 12px;
+}
+
+.table tbody td {
+    text-align: center;
+    font-size: 18px;
+    vertical-align: middle;
+    padding: 10px;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f2f4f8;
+    transform: scale(1.01);
+    transition: all 0.2s ease;
+}
+
+.applicants{
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+option{
+    background-color: #0d0d30;
+    color: #fff;
+}
+
+
+.card{
+    border: 2px solid #0d0d30;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    background: #ffffff;
+}
+
+
+
+.card-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0d0d30;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #0d0d30;
+    padding-bottom: 8px;
+}
+
+.card-body p {
+    font-size: 15px;
+    margin: 10px 0;
+    color: #333;
+}
+
+.card-body strong {
+    color: #0d0d30;
+    font-weight: 600;
+}
+
+.card-body a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.card-body a:hover {
+    text-decoration: underline;
+}
+
+form{
+    padding: 20px;
+    border: 2px solid #0d0d30;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    background: #ffffff;
+}
+
+.form-label{
+    font-weight: 600;
+    color: #0d0d30;
+    margin-bottom: 5px;
+}
